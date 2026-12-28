@@ -5,13 +5,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## 2.1.0 - 2026-12-28
 
+First release in the Nextcloud app store. It contains everything listed under 2.0.0, which was not published there.
+
 ### Added
 - Folders in which other apps store files, such as Talk, Notes, Photos, Deck or Calendar, show the icon of their app. Color and symbol can be set in the administration settings, and the recognition can be switched off there.
 - Symbol "Apps"
 
+### Included from 2.0.0
+- Color and symbol for each kind of folder: personal folders, favorites, shares, group folders and external storage
+- Color and symbol for single group folders and, set by users in the Files app, for single folders
+- Ready-made color styles and symbol series, 19 shapes and a "symbol only" mode
+- Adjustable icon size in the list view
+
 ## 2.0.0 - 2026-12-28
 
-First release in the Nextcloud app store.
+First version under the name FolderDesign.
 
 ### Added
 - Color and symbol for each kind of folder: personal folders, favorites, shares, group folders and external storage
