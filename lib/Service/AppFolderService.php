@@ -9,6 +9,7 @@ namespace OCA\FolderDesign\Service;
 use OCP\App\IAppManager;
 use OCP\Config\IUserConfig;
 use OCP\IAppConfig;
+use OCP\INavigationManager;
 use OCP\IUser;
 use OCP\L10N\IFactory;
 use Psr\Log\LoggerInterface;
@@ -17,7 +18,8 @@ use Psr\Log\LoggerInterface;
  * Finds the folders in which other apps store files, such as "Talk" or "Notes".
  *
  * Nextcloud keeps no list of them. Most apps save the path in the settings of the user,
- * the others always use the same name.
+ * the others always use the same name. For apps that are not known here, a folder at the top
+ * level counts too if it has the name of the app.
  */
 class AppFolderService {
 	/**
@@ -50,11 +52,15 @@ class AppFolderService {
 	/** Parts of Nextcloud whose settings hold paths that are no folders of an app */
 	private const IGNORED = ['core', 'dav', 'files', 'files_external', 'files_sharing', 'files_trashbin', 'files_versions', 'settings', 'theming', 'viewer', 'foldercolor', 'folderdesign', 'groupfolders'];
 
+	/** Apps in the navigation that store no files, but have names that people also give to their own folders */
+	private const WITHOUT_FOLDER = ['contacts', 'external', 'mail', 'tasks'];
+
 	public function __construct(
 		private IAppManager $appManager,
 		private IUserConfig $userConfig,
 		private IAppConfig $appConfig,
 		private IFactory $l10nFactory,
+		private INavigationManager $navigation,
 		private LoggerInterface $logger,
 	) {
 	}
@@ -85,6 +91,35 @@ class AppFolderService {
 			}
 		}
 		return $icons;
+	}
+
+	/**
+	 * Apps in the navigation that are not known here, for example ones written for this Nextcloud.
+	 *
+	 * @return array<string, string> URL of the icon by name, see normalizeName()
+	 */
+	public function getIconsByName(): array {
+		$icons = [];
+		foreach ($this->navigation->getAll() as $entry) {
+			$app = (string)($entry['app'] ?? $entry['id']);
+			if (isset(self::KNOWN[$app]) || in_array($app, [...self::IGNORED, ...self::WITHOUT_FOLDER], true) || $this->appManager->isShipped($app)) {
+				continue;
+			}
+			$icon = ($entry['icon'] ?? '') ?: ($this->appManager->getAppIcon($app) ?? '');
+			foreach ([$entry['name'] ?? '', $app] as $name) {
+				$name = $this->normalizeName((string)$name);
+				if ($name !== '') {
+					$icons[$name] ??= $icon;
+				}
+			}
+		}
+		return $icons;
+	}
+
+	/** "Foto-Planer" and "fotoplaner" are the same name. js/files.js does the same with the folders. */
+	private function normalizeName(string $name): string {
+		$name = \Normalizer::normalize($name, \Normalizer::FORM_C) ?: $name;
+		return preg_replace('/[\s_-]+/u', '', mb_strtolower($name)) ?? '';
 	}
 
 	/** @return list<string> */

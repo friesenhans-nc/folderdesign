@@ -23,7 +23,7 @@ Die Größe der Datei- und Ordnersymbole in der Listenansicht ist zwischen 16 un
 
 1. Das Archiv in das App-Verzeichnis der Nextcloud entpacken, sodass `apps/folderdesign/appinfo/info.xml` existiert (oder `custom_apps/`, falls vorhanden):
 
-       unzip -o FolderDesign-2.1.1.zip -d /var/www/nextcloud/apps/
+       unzip -o FolderDesign-2.2.0.zip -d /var/www/nextcloud/apps/
        chown -R www-data:www-data /var/www/nextcloud/apps/folderdesign
 
 2. Die App in Nextcloud unter „Apps“ aktivieren, oder:
@@ -43,7 +43,7 @@ Bis Version 1.9 hatte die App die ID `foldercolor`. Beim Installieren übernimmt
 ## Verhalten
 
 - Direkt nach der Installation ändern sich nur die Ordner von Apps. Alles andere bleibt, bis Farben oder Symbole gesetzt werden.
-- Ordner von Apps erkennt FolderDesign am Speicherort, den die App in den Einstellungen des Benutzers hinterlegt hat, oder am üblichen Namen des Ordners. Die App muss aktiviert sein. Die Erkennung lässt sich abschalten.
+- Ordner von Apps erkennt FolderDesign am Speicherort, den die App in den Einstellungen des Benutzers hinterlegt hat, oder am üblichen Namen des Ordners. Andere Apps, auch selbst entwickelte, erkennt es, wenn ein Ordner auf der obersten Ebene so heißt wie die App in der Navigation. Die App muss aktiviert sein. Die Erkennung lässt sich abschalten.
 - Mit „Unterordner mit einbeziehen“ (Standard: an) übernehmen Unterordner auf allen Ebenen Farbe und Symbol des Favoriten, der Freigabe, des Gruppenordners oder des externen Speichers, in dem sie liegen. Hat ein Unterordner eine eigene Markierung, gilt diese. Ausgeschaltet wird nur der oberste Ordner gestaltet.
 - Ist ein Ordner dieser Art zugleich Favorit, gilt die Favoriten-Einstellung. Das lässt sich über das Kontrollkästchen abschalten; der Stern bleibt in jedem Fall sichtbar.
 - Symbol und Farbe eines einzelnen Ordners sehen alle, die Zugriff auf ihn haben. Ändern kann sie, wer den Ordner bearbeiten darf. Sie gehen allen anderen Einstellungen vor.

@@ -3,7 +3,7 @@
 All notable changes to this app are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
 
-## 2.1.1 - 2026-12-28
+## 2.2.0 - 2026-12-28
 
 First release in the Nextcloud app store. The earlier versions listed below were not published there.
 
@@ -13,6 +13,14 @@ First release in the Nextcloud app store. The earlier versions listed below were
 - Folders of other apps, such as Talk, Notes, Photos, Deck or Calendar, show the icon of their app
 - Ready-made color styles and symbol series, 19 shapes and a "symbol only" mode
 - Adjustable icon size in the list view
+
+### Added
+- Apps that FolderDesign does not know, for example ones written for your own Nextcloud, are recognized by name: a folder at the top level that is named like the app in the navigation shows the icon of the app.
+
+### Changed
+- A group folder with a symbol of its own in the administration settings keeps it, even if an app uses that folder.
+
+## 2.1.1 - 2026-12-28
 
 ### Fixed
 - The earlier app "foldercolor" is disabled on installation and update. While both apps were enabled, the settings appeared twice.

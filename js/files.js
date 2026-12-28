@@ -87,12 +87,19 @@
 		return groupPaths.find(([path]) => node.path === path || node.path.startsWith(path + '/'))?.[1]
 	}
 
+	/** The folder at the top level and the icon of the app that has the same name, compared like in AppFolderService.php */
+	function appByName(path) {
+		const folder = path.split('/')[1] ?? ''
+		const name = folder.normalize('NFC').toLowerCase().replace(/[\s_-]+/g, '')
+		return name && Object.hasOwn(config.appNames, name) ? ['/' + folder, config.appNames[name]] : undefined
+	}
+
 	/** The icon of the app that uses this folder: a URL, '' if the app has none, undefined for other folders */
 	function appIconOf(node) {
 		if (!node.root?.startsWith('/files/')) {
 			return undefined
 		}
-		const app = appPaths.find(([path]) => node.path === path || node.path.startsWith(path + '/'))
+		const app = appPaths.find(([path]) => node.path === path || node.path.startsWith(path + '/')) ?? appByName(node.path)
 		if (!app || node.path === app[0]) {
 			return app?.[1]
 		}
@@ -210,7 +217,8 @@
 		if (kind === 'favorite') {
 			style = { color: types.favorite.color || style.color, icon: types.favorite.icon || style.icon }
 		}
-		const appIcon = appIconOf(node)
+		// A symbol chosen for exactly this group folder counts more than the app.
+		const appIcon = own?.icon ? undefined : appIconOf(node)
 		if (appIcon !== undefined) {
 			style = {
 				color: (kind === 'favorite' && types.favorite.color) || types.app.color || style.color,

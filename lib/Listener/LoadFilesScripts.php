@@ -86,6 +86,7 @@ class LoadFilesScripts implements IEventListener {
 			'favoriteFirst' => $config['favoriteFirst'],
 			'groupFolderPaths' => (object)($user !== null ? $this->groupFolders->getPathsForUser($user) : []),
 			'appFolders' => (object)($user !== null && $config['appFolders'] ? $this->appFolders->getIconsForUser($user) : []),
+			'appNames' => (object)($user !== null && $config['appFolders'] ? $this->appFolders->getIconsByName() : []),
 			'publicShare' => $publicShare,
 			'hasFolderStyles' => $this->folderStyles->getAll() !== [],
 		]);

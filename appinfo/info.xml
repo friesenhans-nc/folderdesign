@@ -38,7 +38,7 @@ Apart from the folders of apps, nothing changes until you choose a color or a sy
 - Farbe und eines von 145 Symbolen für einen einzelnen Ordner, auf Wunsch mit seinen Unterordnern. Alle mit Zugriff auf den Ordner sehen sie, und wer den Ordner bearbeiten darf, kann sie ändern.
 
 Außer bei den Ordnern von Apps ändert sich nichts, bis du eine Farbe oder ein Symbol wählst. Die App gibt keine Daten an Dritte weiter. Die Farben erscheinen in der Weboberfläche, auch auf öffentlichen Freigabeseiten, aber nicht in den Desktop- und Mobil-Apps.]]></description>
-	<version>2.1.1</version>
+	<version>2.2.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author homepage="https://github.com/friesenhans-nc">Hans Friesen</author>
 	<namespace>FolderDesign</namespace>
