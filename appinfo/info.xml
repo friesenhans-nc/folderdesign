@@ -12,31 +12,33 @@
 
 - A color and a symbol for each kind of folder: personal folders, favorites, shares, group folders and external storage
 - A color and a symbol of its own for every single group folder
+- Folders of other apps, such as Talk, Notes, Deck or Calendar, automatically show the icon of their app
 - Ready-made color styles and symbol series for a quick start
 - Nine folder shapes, ten other shapes such as a box, a book or a cloud, or just the symbol
 - Icon size in the list view from 16 to 40 pixels
 
 **For users** (menu of a folder → "Symbol and color"):
 
-- A color and one of 144 symbols for a single folder, on request with its subfolders. Everyone with access to the folder sees them, and everyone who may edit the folder can change them.
+- A color and one of 145 symbols for a single folder, on request with its subfolders. Everyone with access to the folder sees them, and everyone who may edit the folder can change them.
 
-Nothing changes until you choose a color or a symbol. The app sends no data to third parties. The colors appear in the web interface, also on public share pages, but not in the desktop and mobile apps.]]></description>
+Apart from the folders of apps, nothing changes until you choose a color or a symbol. The app sends no data to third parties. The colors appear in the web interface, also on public share pages, but not in the desktop and mobile apps.]]></description>
 	<description lang="de"><![CDATA[Mit FolderDesign bekommen die Ordner in der Dateien-App ein eigenes Aussehen, damit du den richtigen schneller findest.
 
 **Für die Administration** (Administrationseinstellungen → Design):
 
 - Farbe und Symbol für jede Art von Ordner: persönliche Ordner, Favoriten, Freigaben, Gruppenordner und externer Speicher
 - Eigene Farbe und eigenes Symbol für jeden einzelnen Gruppenordner
+- Ordner anderer Apps wie Talk, Notizen, Deck oder Kalender zeigen automatisch das Symbol ihrer App
 - Fertige Farbstile und Symbolserien für einen schnellen Start
 - Neun Ordnerformen, zehn andere Formen wie Karton, Buch oder Wolke, oder nur das Symbol
 - Symbolgröße in der Listenansicht von 16 bis 40 Pixeln
 
 **Für alle Benutzer** (Menü eines Ordners → „Symbol und Farbe“):
 
-- Farbe und eines von 144 Symbolen für einen einzelnen Ordner, auf Wunsch mit seinen Unterordnern. Alle mit Zugriff auf den Ordner sehen sie, und wer den Ordner bearbeiten darf, kann sie ändern.
+- Farbe und eines von 145 Symbolen für einen einzelnen Ordner, auf Wunsch mit seinen Unterordnern. Alle mit Zugriff auf den Ordner sehen sie, und wer den Ordner bearbeiten darf, kann sie ändern.
 
-Es ändert sich nichts, bis du eine Farbe oder ein Symbol wählst. Die App gibt keine Daten an Dritte weiter. Die Farben erscheinen in der Weboberfläche, auch auf öffentlichen Freigabeseiten, aber nicht in den Desktop- und Mobil-Apps.]]></description>
-	<version>2.0.0</version>
+Außer bei den Ordnern von Apps ändert sich nichts, bis du eine Farbe oder ein Symbol wählst. Die App gibt keine Daten an Dritte weiter. Die Farben erscheinen in der Weboberfläche, auch auf öffentlichen Freigabeseiten, aber nicht in den Desktop- und Mobil-Apps.]]></description>
+	<version>2.1.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author homepage="https://github.com/friesenhans-nc">Hans Friesen</author>
 	<namespace>FolderDesign</namespace>

@@ -9,6 +9,7 @@ Colors, symbols and shapes for the folders in the Nextcloud Files app. For Nextc
 ## Features
 
 - **Kinds of folders:** administrators choose a color and a symbol for personal folders, favorites, shares, group folders and external storage, and for every single group folder.
+- **Folders of apps:** folders in which apps such as Talk, Notes, Photos, Deck or Calendar store files automatically show the icon of that app. This can be switched off.
 - **Single folders:** users choose a color and a symbol under "Symbol and color" in the menu of a folder, on request with its subfolders. Everyone with access to the folder sees them.
 - **Shapes:** nine folder shapes, ten other shapes, or just the symbol.
 - **Size:** icons from 16 to 40 pixels in the list view.
@@ -21,11 +22,11 @@ Install the app from the app store of your Nextcloud, or unpack a release into t
 
     sudo -u www-data php occ app:enable folderdesign
 
-The settings are under **Administration settings → Theming → FolderDesign**. Nothing changes until you choose a color or a symbol.
+The settings are under **Administration settings → Theming → FolderDesign**. Apart from the folders of apps, nothing changes until you choose a color or a symbol.
 
 ## Development
 
-There is no build step. `js/files.js` colors the file list, `js/sidebar.js` adds the tab in the details, `js/admin.js` drives the settings and `js/icons.js` holds the symbols. `./make-release.sh` packs the committed state for the app store.
+There is no build step. `lib/Service/AppFolderService.php` lists the apps whose folders are recognized, `js/files.js` colors the file list, `js/sidebar.js` adds the tab in the details, `js/admin.js` drives the settings and `js/icons.js` holds the symbols. `./make-release.sh` packs the committed state for the app store.
 
 ## License
 

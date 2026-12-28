@@ -3,6 +3,12 @@
 All notable changes to this app are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
 
+## 2.1.0 - 2026-12-28
+
+### Added
+- Folders in which other apps store files, such as Talk, Notes, Photos, Deck or Calendar, show the icon of their app. Color and symbol can be set in the administration settings, and the recognition can be switched off there.
+- Symbol "Apps"
+
 ## 2.0.0 - 2026-12-28
 
 First release in the Nextcloud app store.

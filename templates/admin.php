@@ -19,9 +19,10 @@ $types = [
 	'shared' => [$l->t('Shares'), $l->t('Folders you share and folders shared with you')],
 	'group' => [$l->t('Group folders'), $l->t('Applies to every group folder without its own style')],
 	'external' => [$l->t('External storage'), $l->t('Connected storage, for example SMB, SFTP or S3')],
+	'app' => [$l->t('Folders of apps'), $l->t('Used by other apps, for example Talk, Notes or Calendar')],
 ];
 
-// Colors and symbols by folder type, in the order of $types. An empty value is the Nextcloud default.
+// Colors and symbols by folder type, in the order of $types. Folders of apps are added below. An empty value is the Nextcloud default.
 $colorSeries = [
 	[$l->t('Nextcloud default'), ['', '', '', '', ''], ''],
 	[$l->t('Classic'), ['#0082c9', '#e9a100', '#2d8a4e', '#7b4bb3', '#5f6b76'], ''],
@@ -41,7 +42,7 @@ $symbolSeries = [
 	[$l->t('Technology'), ['laptop', 'lightbulb', 'link-variant', 'network', 'database']],
 	[$l->t('Home'), ['home', 'heart', 'account-plus', 'account-group', 'harddisk']],
 	[$l->t('Security'), ['lock', 'star', 'link-variant', 'shield', 'server']],
-	[$l->t('No symbols'), ['none', 'none', 'none', 'none', 'none']],
+	[$l->t('No symbols'), ['none', 'none', 'none', 'none', 'none', 'none']],
 ];
 
 $shapes = [
@@ -76,7 +77,7 @@ $series = static function (string $kind, string $heading, string $hint, array $l
 		<?php foreach ($list as $entry) { ?>
 			<button type="button" class="folderdesign-card" aria-pressed="false"
 				data-series="<?php p($kind); ?>"
-				data-values="<?php p(json_encode(array_combine(array_keys($types), $entry[1]))); ?>"
+				data-values="<?php p(json_encode(array_combine(array_keys($types), array_pad($entry[1], count($types), '')))); ?>"
 				data-star="<?php p($entry[2] ?? ''); ?>">
 				<span class="folderdesign-card-preview" aria-hidden="true"></span>
 				<span><?php p($entry[0]); ?></span>
@@ -88,6 +89,8 @@ $series = static function (string $kind, string $heading, string $hint, array $l
 $row = static function (string $kind, string $key, string $name, string $hint, array $style) use ($l, $icons): void {
 	$id = 'folderdesign-' . $kind . '-' . $key;
 	$inherit = $kind === 'group' ? $l->t('As for all group folders') : $l->t('Nextcloud default');
+	$inheritColor = $key === 'app' ? $l->t('As for other folders') : $inherit;
+	$inheritIcon = $key === 'app' ? $l->t('Icon of the app') : $l->t('Symbol: %s', [$inherit]);
 	?>
 	<li class="folderdesign-row" data-kind="<?php p($kind); ?>" data-key="<?php p($key); ?>" data-color="<?php p($style['color']); ?>">
 		<span class="folderdesign-preview" aria-hidden="true"></span>
@@ -98,13 +101,13 @@ $row = static function (string $kind, string $key, string $name, string $hint, a
 		<span class="folderdesign-color">
 			<label class="hidden-visually" for="<?php p($id); ?>-color"><?php p($l->t('Color for %s', [$name])); ?></label>
 			<input type="color" id="<?php p($id); ?>-color">
-			<span class="folderdesign-value" data-default="<?php p($inherit); ?>"></span>
+			<span class="folderdesign-value" data-default="<?php p($inheritColor); ?>"></span>
 			<button type="button" class="folderdesign-clear" aria-label="<?php p($l->t('Reset color for %s', [$name])); ?>" title="<?php p($l->t('Reset color')); ?>">✕</button>
 		</span>
 		<span class="folderdesign-icon">
 			<label class="hidden-visually" for="<?php p($id); ?>-icon"><?php p($l->t('Symbol for %s', [$name])); ?></label>
 			<select id="<?php p($id); ?>-icon">
-				<option value=""><?php p($l->t('Symbol: %s', [$inherit])); ?></option>
+				<option value=""><?php p($inheritIcon); ?></option>
 				<option value="none"<?php if ($style['icon'] === 'none') { ?> selected<?php } ?>><?php p($l->t('No symbol')); ?></option>
 				<?php foreach ($icons as $icon => $label) { ?>
 					<option value="<?php p($icon); ?>"<?php if ($style['icon'] === $icon) { ?> selected<?php } ?>><?php p($label); ?></option>
@@ -178,6 +181,10 @@ $row = static function (string $kind, string $key, string $name, string $hint, a
 		<span>
 			<input type="checkbox" class="checkbox" id="folderdesign-favorite-first"<?php if ($config['favoriteFirst']) { ?> checked<?php } ?>>
 			<label for="folderdesign-favorite-first"><?php p($l->t('Use the favorites style for shares, group folders and external storage too')); ?></label>
+		</span>
+		<span>
+			<input type="checkbox" class="checkbox" id="folderdesign-app-folders"<?php if ($config['appFolders']) { ?> checked<?php } ?>>
+			<label for="folderdesign-app-folders"><?php p($l->t('Recognize folders of apps and show the icon of the app on them')); ?></label>
 		</span>
 	</div>
 

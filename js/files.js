@@ -22,6 +22,9 @@
 	// Longest path first, so that nested group folders win over their parent.
 	const groupPaths = Object.entries(config.groupFolderPaths).sort((a, b) => b[0].length - a[0].length)
 
+	/** Folders of other apps with the URL of the app icon, longest path first */
+	const appPaths = Object.entries(config.appFolders).sort((a, b) => b[0].length - a[0].length)
+
 	const sheet = new CSSStyleSheet()
 	document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
 
@@ -53,17 +56,21 @@
 	 */
 	const known = new Map()
 
-	function declarations({ color, icon }) {
+	/** @param style color and symbol; for folders of other apps also appIcon, the URL that is used without a symbol */
+	function declarations({ color, icon, appIcon }) {
 		let css = ''
 		if (/^#[0-9a-f]{6}$/.test(color)) {
 			css += `--folderdesign:${color};--folderdesign-symbol:${shape.outline ? color : contrast(color)};`
 		}
 		if (icon === 'none') {
 			css += '--folderdesign-overlay:hidden;'
-		} else if (Object.hasOwn(icons, icon) && shape.symbolOnly) {
-			css += `--folderdesign-overlay:hidden;--folderdesign-svg:hidden;--folderdesign-shape:"";--folderdesign-shade:none;--folderdesign-shape-mask:${svgUrl(`<path d="${icons[icon]}"/>`)};`
-		} else if (Object.hasOwn(icons, icon)) {
-			css += `--folderdesign-overlay:hidden;--folderdesign-content:"";--folderdesign-mask:${svgUrl(`<path d="${icons[icon]}"/>`)};`
+			return css
+		}
+		const mask = Object.hasOwn(icons, icon) ? svgUrl(`<path d="${icons[icon]}"/>`) : (appIcon ? `url(${JSON.stringify(appIcon)})` : '')
+		if (mask && shape.symbolOnly) {
+			css += `--folderdesign-overlay:hidden;--folderdesign-svg:hidden;--folderdesign-shape:"";--folderdesign-shade:none;--folderdesign-shape-mask:${mask};`
+		} else if (mask) {
+			css += `--folderdesign-overlay:hidden;--folderdesign-content:"";--folderdesign-mask:${mask};`
 		}
 		return css
 	}
@@ -78,6 +85,20 @@
 			return undefined
 		}
 		return groupPaths.find(([path]) => node.path === path || node.path.startsWith(path + '/'))?.[1]
+	}
+
+	/** The icon of the app that uses this folder: a URL, '' if the app has none, undefined for other folders */
+	function appIconOf(node) {
+		if (!node.root?.startsWith('/files/')) {
+			return undefined
+		}
+		const app = appPaths.find(([path]) => node.path === path || node.path.startsWith(path + '/'))
+		if (!app || node.path === app[0]) {
+			return app?.[1]
+		}
+		// A subfolder with a marking of its own keeps the style for that.
+		const own = describe(node)
+		return config.includeSubfolders && own.type === 'personal' && !own.shares && !own.favorite ? app[1] : undefined
 	}
 
 	function hasShares(node) {
@@ -189,14 +210,21 @@
 		if (kind === 'favorite') {
 			style = { color: types.favorite.color || style.color, icon: types.favorite.icon || style.icon }
 		}
-		if (shape.symbolOnly && kind) {
+		const appIcon = appIconOf(node)
+		if (appIcon !== undefined) {
+			style = {
+				color: (kind === 'favorite' && types.favorite.color) || types.app.color || style.color,
+				icon: types.app.icon || (appIcon ? '' : defaultSymbols.app),
+				appIcon,
+			}
+		} else if (shape.symbolOnly && kind) {
 			style.icon ||= defaultSymbols[base]
 		}
 		const single = folderStyle(node)
-		style = { color: single.color || style.color, icon: single.icon || style.icon }
+		style = { ...style, color: single.color || style.color, icon: single.icon || style.icon }
 		// Keep the key of encrypted folders and the tag of tag folders visible.
 		if (Number(node.attributes?.['is-encrypted']) === 1 || node.attributes?.['is-tag']) {
-			style.icon = ''
+			style.icon = style.appIcon = ''
 		}
 		return style
 	}

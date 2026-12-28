@@ -150,6 +150,7 @@
 		'grave-stone': 'M10,2H14C17.31,2 19,4.69 19,8V18.66C16.88,17.63 15.07,17 12,17C8.93,17 7.12,17.63 5,18.66V8C5,4.69 6.69,2 10,2M8,8V9.5H16V8H8M9,12V13.5H15V12H9M3,22V21.31C5.66,19.62 13.23,15.84 21,21.25V22H3Z',
 		coffin: 'M8,22L5,8L8,2H16L19,8L16,22H8M11,6V8H9V10H11V15H13V10H15V8H13V6H11Z',
 		candle: 'M12.5,2C10.84,2 9.5,5.34 9.5,7A3,3 0 0,0 12.5,10A3,3 0 0,0 15.5,7C15.5,5.34 14.16,2 12.5,2M12.5,6.5A1,1 0 0,1 13.5,7.5A1,1 0 0,1 12.5,8.5A1,1 0 0,1 11.5,7.5A1,1 0 0,1 12.5,6.5M10,11A1,1 0 0,0 9,12V20H7A1,1 0 0,1 6,19V18A1,1 0 0,0 5,17A1,1 0 0,0 4,18V19A3,3 0 0,0 7,22H19A1,1 0 0,0 20,21A1,1 0 0,0 19,20H16V12A1,1 0 0,0 15,11H10Z',
+		apps: 'M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z',
 	}
 
 	/**
@@ -236,8 +237,8 @@
 		symbol: { path: STANDARD, size: 12, middle: 13.4, symbolOnly: true },
 	}
 
-	/** The symbols Nextcloud itself draws on folders */
-	const defaultSymbols = { shared: 'account-plus', group: 'account-group', external: 'network' }
+	/** The symbols Nextcloud itself draws on folders, and one that stands for the icon of an app */
+	const defaultSymbols = { shared: 'account-plus', group: 'account-group', external: 'network', app: 'apps' }
 
 	/** Black or white, whichever is easier to see on the given #rrggbb color */
 	function contrast(color) {

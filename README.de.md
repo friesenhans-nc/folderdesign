@@ -9,6 +9,7 @@ Nextcloud-App für Nextcloud 33, 34 und 35 (PHP 8.2 oder neuer). Administratoren
 - Freigaben, selbst geteilte und empfangene
 - Gruppenordner, gemeinsam oder einzeln mit eigener Farbe und eigenem Symbol
 - Externer Speicher
+- Ordner anderer Apps, zum Beispiel von Talk, Notizen, Fotos, Deck oder Kalender. Sie zeigen automatisch das Symbol ihrer App.
 
 Für einen schnellen Start gibt es fertige Farbstile und, davon getrennt, Symbolserien. Ein Farbstil ändert nur Farben, eine Symbolserie nur Symbole. Einzelne Gruppenordner mit eigener Einstellung bleiben dabei unverändert.
 
@@ -22,7 +23,7 @@ Die Größe der Datei- und Ordnersymbole in der Listenansicht ist zwischen 16 un
 
 1. Das Archiv in das App-Verzeichnis der Nextcloud entpacken, sodass `apps/folderdesign/appinfo/info.xml` existiert (oder `custom_apps/`, falls vorhanden):
 
-       unzip -o FolderDesign-2.0.0.zip -d /var/www/nextcloud/apps/
+       unzip -o FolderDesign-2.1.0.zip -d /var/www/nextcloud/apps/
        chown -R www-data:www-data /var/www/nextcloud/apps/folderdesign
 
 2. Die App in Nextcloud unter „Apps“ aktivieren, oder:
@@ -42,7 +43,8 @@ Bis Version 1.9 hatte die App die ID `foldercolor`. Erst die alte App deaktivier
 
 ## Verhalten
 
-- Direkt nach der Installation sieht alles aus wie vorher. Erst gesetzte Farben und Symbole ändern etwas.
+- Direkt nach der Installation ändern sich nur die Ordner von Apps. Alles andere bleibt, bis Farben oder Symbole gesetzt werden.
+- Ordner von Apps erkennt FolderDesign am Speicherort, den die App in den Einstellungen des Benutzers hinterlegt hat, oder am üblichen Namen des Ordners. Die App muss aktiviert sein. Die Erkennung lässt sich abschalten.
 - Mit „Unterordner mit einbeziehen“ (Standard: an) übernehmen Unterordner auf allen Ebenen Farbe und Symbol des Favoriten, der Freigabe, des Gruppenordners oder des externen Speichers, in dem sie liegen. Hat ein Unterordner eine eigene Markierung, gilt diese. Ausgeschaltet wird nur der oberste Ordner gestaltet.
 - Ist ein Ordner dieser Art zugleich Favorit, gilt die Favoriten-Einstellung. Das lässt sich über das Kontrollkästchen abschalten; der Stern bleibt in jedem Fall sichtbar.
 - Symbol und Farbe eines einzelnen Ordners sehen alle, die Zugriff auf ihn haben. Ändern kann sie, wer den Ordner bearbeiten darf. Sie gehen allen anderen Einstellungen vor.
@@ -51,6 +53,6 @@ Bis Version 1.9 hatte die App die ID `foldercolor`. Erst die alte App deaktivier
 
 ## Entwicklung
 
-Es gibt keinen Build-Schritt. `js/files.js` färbt die Dateiliste, `js/sidebar.js` ergänzt den Bereich in den Details, `js/admin.js` steuert die Einstellungen, `js/icons.js` enthält die Symbole.
+Es gibt keinen Build-Schritt. `lib/Service/AppFolderService.php` enthält die Apps, deren Ordner erkannt werden, `js/files.js` färbt die Dateiliste, `js/sidebar.js` ergänzt den Bereich in den Details, `js/admin.js` steuert die Einstellungen, `js/icons.js` enthält die Symbole.
 
 Lizenz: AGPL-3.0-or-later. Symbole: Material Design Icons (Pictogrammers), Apache License 2.0.

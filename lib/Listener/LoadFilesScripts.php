@@ -9,6 +9,7 @@ namespace OCA\FolderDesign\Listener;
 use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCA\Files_Sharing\Event\BeforeTemplateRenderedEvent;
 use OCA\FolderDesign\AppInfo\Application;
+use OCA\FolderDesign\Service\AppFolderService;
 use OCA\FolderDesign\Service\ConfigService;
 use OCA\FolderDesign\Service\FolderStyleService;
 use OCA\FolderDesign\Service\GroupFolderService;
@@ -16,6 +17,7 @@ use OCA\FolderDesign\Service\SymbolService;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
+use OCP\IUser;
 use OCP\IUserSession;
 use OCP\Share\IShare;
 use OCP\Util;
@@ -26,6 +28,7 @@ class LoadFilesScripts implements IEventListener {
 	public function __construct(
 		private ConfigService $config,
 		private GroupFolderService $groupFolders,
+		private AppFolderService $appFolders,
 		private SymbolService $symbols,
 		private FolderStyleService $folderStyles,
 		private IInitialState $initialState,
@@ -40,10 +43,10 @@ class LoadFilesScripts implements IEventListener {
 			$this->initialState->provideInitialState('symbols', $this->symbols->getNames());
 			Util::addInitScript(Application::APP_ID, 'icons');
 			Util::addInitScript(Application::APP_ID, 'sidebar');
-			$this->load($user !== null ? $this->groupFolders->getPathsForUser($user) : []);
+			$this->load($user);
 		} elseif ($event instanceof BeforeTemplateRenderedEvent && $event->getScope() === null) {
 			// A public share page; the scope is set on its password page.
-			$this->load([], $this->describeShare($event->getShare()));
+			$this->load(null, $this->describeShare($event->getShare()));
 		}
 	}
 
@@ -67,10 +70,7 @@ class LoadFilesScripts implements IEventListener {
 		return ['type' => 'shared'];
 	}
 
-	/**
-	 * @param array<string, int> $groupFolderPaths
-	 */
-	private function load(array $groupFolderPaths, ?array $publicShare = null): void {
+	private function load(?IUser $user, ?array $publicShare = null): void {
 		$config = $this->config->get();
 		if ($publicShare !== null) {
 			// Visitors need not learn which other group folders exist.
@@ -84,7 +84,8 @@ class LoadFilesScripts implements IEventListener {
 			'iconSize' => $config['iconSize'],
 			'includeSubfolders' => $config['includeSubfolders'],
 			'favoriteFirst' => $config['favoriteFirst'],
-			'groupFolderPaths' => (object)$groupFolderPaths,
+			'groupFolderPaths' => (object)($user !== null ? $this->groupFolders->getPathsForUser($user) : []),
+			'appFolders' => (object)($user !== null && $config['appFolders'] ? $this->appFolders->getIconsForUser($user) : []),
 			'publicShare' => $publicShare,
 			'hasFolderStyles' => $this->folderStyles->getAll() !== [],
 		]);

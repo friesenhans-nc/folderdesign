@@ -13,9 +13,10 @@ use OCP\AppFramework\Services\IAppConfig;
  *
  * A style is ['color' => '#rrggbb' or '', 'icon' => symbol name, 'none' or ''].
  * An empty value means "leave it as Nextcloud (or the folder type) has it".
+ * The type 'app' is for the folders of other apps: without a symbol they show the icon of the app.
  */
 class ConfigService {
-	public const TYPES = ['personal', 'favorite', 'shared', 'group', 'external'];
+	public const TYPES = ['personal', 'favorite', 'shared', 'group', 'external', 'app'];
 	/** Icon size in the list view in pixels. The rows are always 44px high. */
 	public const ICON_SIZE_DEFAULT = 24;
 	public const ICON_SIZE_MIN = 16;
@@ -62,6 +63,7 @@ class ConfigService {
 			'folderShape' => $this->match($config['folderShape'] ?? '', '/^[a-z]{1,20}$/D', $strict) ?: 'standard',
 			'includeSubfolders' => (bool)($config['includeSubfolders'] ?? true),
 			'favoriteFirst' => (bool)($config['favoriteFirst'] ?? true),
+			'appFolders' => (bool)($config['appFolders'] ?? true),
 		];
 	}
 

@@ -17,6 +17,7 @@
 		const favoriteFirst = root.querySelector('#folderdesign-favorite-first')
 		const size = root.querySelector('#folderdesign-size')
 		const subfolders = root.querySelector('#folderdesign-subfolders')
+		const appFolders = root.querySelector('#folderdesign-app-folders')
 		const status = root.querySelector('#folderdesign-status')
 		const typeRow = (type) => rows.find((row) => row.dataset.kind === 'type' && row.dataset.key === type)
 
@@ -61,7 +62,7 @@
 		// The previews of the two kinds stay apart: plain folders for the colors, gray ones for the symbols.
 		for (const card of cards) {
 			const isColor = card.dataset.series === 'color'
-			card.querySelector('.folderdesign-card-preview').append(...Object.entries(JSON.parse(card.dataset.values)).map(
+			card.querySelector('.folderdesign-card-preview').append(...Object.entries(JSON.parse(card.dataset.values)).filter(([type]) => type !== 'app').map(
 				([type, value]) => isColor ? folderSvg(value || primary) : folderSvg('#6b7075', value || defaultSymbols[type]),
 			))
 		}
@@ -125,7 +126,7 @@
 				const single = row.dataset.kind === 'group'
 				const type = single ? 'group' : row.dataset.key
 				const parent = single ? typeRow('group') : row
-				const inherited = (single && parent.dataset.color) || primary
+				const inherited = (single && parent.dataset.color) || (type === 'app' && typeRow('personal').dataset.color) || primary
 				showColor(row, inherited)
 
 				const color = row.dataset.color || inherited
@@ -146,7 +147,7 @@
 		}
 
 		function collect() {
-			const config = { types: {}, groupFolders: {}, starColor: star.dataset.color, favoriteFirst: favoriteFirst.checked, iconSize: Number(size.value), folderShape: shapeList.dataset.shape, includeSubfolders: subfolders.checked }
+			const config = { types: {}, groupFolders: {}, starColor: star.dataset.color, favoriteFirst: favoriteFirst.checked, iconSize: Number(size.value), folderShape: shapeList.dataset.shape, includeSubfolders: subfolders.checked, appFolders: appFolders.checked }
 			for (const row of rows) {
 				const target = row.dataset.kind === 'group' ? config.groupFolders : config.types
 				target[row.dataset.key] = { color: row.dataset.color, icon: row.querySelector('select').value }
@@ -210,6 +211,7 @@
 				star.dataset.color = ''
 				favoriteFirst.checked = true
 				subfolders.checked = true
+				appFolders.checked = true
 				size.value = size.dataset.default
 				shapeList.dataset.shape = 'standard'
 				save()

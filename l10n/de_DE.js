@@ -227,6 +227,12 @@ OC.L10N.register(
     "Video": "Video",
     "Warning sign": "Warnzeichen",
     "Wrench": "Schraubenschlüssel",
-    "Your own folders that are not shared": "Eigene Ordner, die nicht geteilt sind"
+    "Your own folders that are not shared": "Eigene Ordner, die nicht geteilt sind",
+    "Apps": "Apps",
+    "Folders of apps": "Ordner von Apps",
+    "Used by other apps, for example Talk, Notes or Calendar": "Von anderen Apps genutzt, zum Beispiel Talk, Notizen oder Kalender",
+    "As for other folders": "Wie andere Ordner",
+    "Icon of the app": "Symbol der App",
+    "Recognize folders of apps and show the icon of the app on them": "Ordner von Apps erkennen und das Symbol der App darauf anzeigen"
 },
 "nplurals=2; plural=(n != 1);");

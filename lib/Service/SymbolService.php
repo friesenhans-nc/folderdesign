@@ -21,6 +21,7 @@ class SymbolService {
 	public function getNames(): array {
 		$l = $this->l;
 		$names = [
+			'apps' => $l->t('Apps'),
 			'star' => $l->t('Star'),
 			'heart' => $l->t('Heart'),
 			'account' => $l->t('Person'),
