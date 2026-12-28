@@ -1,0 +1,167 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* js/files.js sets the --folderdesign variables on the rows. */
+.files-list__row-icon > .folder-icon,
+.files-list__row-icon > .folder-open-icon {
+	color: var(--folderdesign, currentColor);
+}
+
+/* Another folder shape: the original icon keeps its place, the shape is drawn over it. */
+.files-list__row-icon > .folder-icon {
+	position: relative;
+}
+
+.files-list__row-icon > .folder-icon > svg {
+	visibility: var(--folderdesign-svg, visible);
+}
+
+.files-list__row-icon > .folder-icon::before,
+.files-list__row-icon > .folder-icon::after {
+	content: var(--folderdesign-shape, none);
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.files-list__row-icon > .folder-icon::before {
+	background-color: currentColor;
+	mask: var(--folderdesign-shape-mask) center / contain no-repeat;
+}
+
+.files-list__row-icon > .folder-icon::after {
+	background: var(--folderdesign-shade) center / contain no-repeat;
+}
+
+.files-list__row-icon > .folder-icon ~ .files-list__row-icon-overlay {
+	color: var(--folderdesign-symbol, var(--color-primary-element-text)) !important;
+	visibility: var(--folderdesign-overlay, visible);
+	scale: var(--folderdesign-overlay-scale, 1);
+	translate: 0 var(--folderdesign-overlay-shift, 0);
+}
+
+.files-list__row-icon:has(> .folder-icon)::after {
+	content: var(--folderdesign-content, none);
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	/* The body of the folder sits slightly below the middle of the icon. */
+	translate: 0 calc(var(--icon-preview-size, 24px) * var(--folderdesign-shift, 0.06));
+	width: calc(var(--icon-preview-size, 24px) * var(--folderdesign-size, 0.5));
+	height: calc(var(--icon-preview-size, 24px) * var(--folderdesign-size, 0.5));
+	background-color: var(--folderdesign-symbol, var(--color-primary-element-text));
+	mask: var(--folderdesign-mask) center / contain no-repeat;
+	pointer-events: none;
+}
+
+/* Tab in the details of a folder */
+.folderdesign-tab {
+	display: block;
+	padding: 4px 0 20px;
+}
+
+.folderdesign-tab fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.folderdesign-tab fieldset:disabled {
+	opacity: 0.5;
+}
+
+.folderdesign-tab h3 {
+	margin: 8px 0 0;
+	font-size: 1em;
+	font-weight: bold;
+}
+
+.folderdesign-tab__hint {
+	color: var(--color-text-maxcontrast);
+}
+
+.folderdesign-tab__colors {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.folderdesign-tab__colors > button,
+.folderdesign-tab__colors > input[type=color] {
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 6px;
+	border: 1px solid var(--color-border-dark);
+	border-radius: var(--border-radius-element, 8px);
+	cursor: pointer;
+}
+
+.folderdesign-tab__colors > input[type=color] {
+	width: 52px;
+	padding: 3px;
+	background: none;
+}
+
+.folderdesign-tab input[type=search] {
+	width: 100%;
+	margin: 0;
+}
+
+.folderdesign-tab__symbols {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+	gap: 4px;
+	max-height: 320px;
+	padding: 4px;
+	overflow-y: auto;
+}
+
+.folderdesign-tab__symbols > button {
+	box-sizing: border-box;
+	min-width: 0;
+	min-height: 0;
+	height: 42px;
+	margin: 0;
+	padding: 8px;
+	border: none;
+	border-radius: var(--border-radius-element, 8px);
+	background: var(--color-background-hover);
+	color: var(--color-main-text);
+	font-weight: normal;
+	cursor: pointer;
+}
+
+.folderdesign-tab__symbols > button:not(:has(svg)) {
+	grid-column: span 3;
+	white-space: nowrap;
+}
+
+.folderdesign-tab__symbols > button[hidden] {
+	display: none;
+}
+
+.folderdesign-tab button svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	fill: currentColor;
+}
+
+.folderdesign-tab__symbols > button:hover {
+	background: var(--color-background-dark);
+}
+
+.folderdesign-tab button[aria-pressed=true],
+.folderdesign-tab__picked {
+	outline: 2px solid var(--color-main-text);
+	outline-offset: 1px;
+}
+
+.folderdesign-tab button:focus-visible,
+.folderdesign-tab input[type=color]:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}

@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this app are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
+
+## 2.0.0 - 2026-12-28
+
+First release in the Nextcloud app store.
+
+### Added
+- Color and symbol for each kind of folder: personal folders, favorites, shares, group folders and external storage
+- Color and symbol for single group folders
+- Color and symbol for single folders, set by users in the Files app, on request with subfolders
+- Ready-made color styles and symbol series, 144 symbols, 19 shapes and a "symbol only" mode
+- Adjustable icon size in the list view
+- Settings and folder styles of the earlier app "foldercolor" are taken over on installation
+- Changelog, security policy, screenshots and a more detailed description
