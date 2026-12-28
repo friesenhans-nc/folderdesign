@@ -3,6 +3,11 @@
 All notable changes to this app are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
 
+## 2.1.1 - 2026-12-28
+
+### Fixed
+- The earlier app "foldercolor" is disabled on installation and update. While both apps were enabled, the settings appeared twice.
+
 ## 2.1.0 - 2026-12-28
 
 First release in the Nextcloud app store. It contains everything listed under 2.0.0, which was not published there.

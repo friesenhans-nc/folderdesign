@@ -23,7 +23,7 @@ Die Größe der Datei- und Ordnersymbole in der Listenansicht ist zwischen 16 un
 
 1. Das Archiv in das App-Verzeichnis der Nextcloud entpacken, sodass `apps/folderdesign/appinfo/info.xml` existiert (oder `custom_apps/`, falls vorhanden):
 
-       unzip -o FolderDesign-2.1.0.zip -d /var/www/nextcloud/apps/
+       unzip -o FolderDesign-2.1.1.zip -d /var/www/nextcloud/apps/
        chown -R www-data:www-data /var/www/nextcloud/apps/folderdesign
 
 2. Die App in Nextcloud unter „Apps“ aktivieren, oder:
@@ -36,9 +36,8 @@ Pfade und Benutzer (`www-data`) müssen gegebenenfalls angepasst werden.
 
 ## Umstieg von der App `foldercolor`
 
-Bis Version 1.9 hatte die App die ID `foldercolor`. Erst die alte App deaktivieren, dann diese installieren. Beim Installieren übernimmt sie die Einstellungen und die Symbole und Farben einzelner Ordner. Wenn alles stimmt, kann die alte App entfernt werden.
+Bis Version 1.9 hatte die App die ID `foldercolor`. Beim Installieren übernimmt diese App die Einstellungen und die Symbole und Farben einzelner Ordner und schaltet die alte App ab. Wenn alles stimmt, kann die alte App entfernt werden.
 
-    sudo -u www-data php occ app:disable foldercolor
     sudo -u www-data php occ app:enable folderdesign
 
 ## Verhalten
