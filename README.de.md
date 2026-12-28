@@ -23,7 +23,7 @@ Die Größe der Datei- und Ordnersymbole in der Listenansicht ist zwischen 16 un
 
 1. Das Archiv in das App-Verzeichnis der Nextcloud entpacken, sodass `apps/folderdesign/appinfo/info.xml` existiert (oder `custom_apps/`, falls vorhanden):
 
-       unzip -o FolderDesign-2.2.0.zip -d /var/www/nextcloud/apps/
+       unzip -o FolderDesign-2.3.0.zip -d /var/www/nextcloud/apps/
        chown -R www-data:www-data /var/www/nextcloud/apps/folderdesign
 
 2. Die App in Nextcloud unter „Apps“ aktivieren, oder:

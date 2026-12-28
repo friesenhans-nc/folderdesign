@@ -121,6 +121,26 @@
 			holder.querySelector('.folderdesign-clear').style.visibility = color ? '' : 'hidden'
 		}
 
+		/** The symbol that a row shows without a choice of its own */
+		function inheritedIcon(row) {
+			const single = row.dataset.kind === 'group'
+			return (single && typeRow('group').querySelector('select').value) || defaultSymbols[single ? 'group' : row.dataset.key]
+		}
+
+		/** The symbol and the name of an option of the hidden select */
+		function choiceContent(row, option) {
+			const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+			svg.setAttribute('viewBox', '0 0 24 24')
+			svg.setAttribute('aria-hidden', 'true')
+			const path = icons[option.value || inheritedIcon(row)]
+			if (path) {
+				svg.append(svgPath(path, 'currentColor'))
+			}
+			const name = document.createElement('span')
+			name.textContent = option.textContent
+			return [svg, name]
+		}
+
 		function refresh() {
 			for (const row of rows) {
 				const single = row.dataset.kind === 'group'
@@ -130,7 +150,12 @@
 				showColor(row, inherited)
 
 				const color = row.dataset.color || inherited
-				const icon = row.querySelector('select').value || parent.querySelector('select').value || defaultSymbols[type]
+				const select = row.querySelector('select')
+				const icon = select.value || inheritedIcon(row)
+				row.querySelector('.folderdesign-choice').replaceChildren(
+					// Without a symbol there is no need for a gap in front of the name.
+					...choiceContent(row, select.selectedOptions[0]).filter((element) => element.matches('span') || element.firstChild),
+				)
 				const svg = folderSvg(color, icon, shapes[shapeList.dataset.shape])
 				if (type === 'favorite') {
 					const path = svgPath(icons.star, star.dataset.color || starDefault, 'translate(14 0) scale(0.42)')
@@ -181,6 +206,137 @@
 			})
 		}
 
+		// One list for all rows: a select cannot show pictures next to the names.
+		const picker = root.querySelector('#folderdesign-picker')
+		const search = picker.querySelector('input')
+		const list = picker.querySelector('[role=listbox]')
+		let pickerRow = null
+		let rowAtPointerDown = null
+
+		function placePicker() {
+			const gap = 4
+			const button = pickerRow.querySelector('.folderdesign-choice').getBoundingClientRect()
+			const below = window.innerHeight - button.bottom - 2 * gap
+			const above = button.top - 2 * gap
+			const isBelow = below >= Math.min(320, above)
+			const width = Math.min(Math.max(button.width, 320), window.innerWidth - 2 * gap)
+			picker.style.width = `${width}px`
+			picker.style.maxHeight = `${Math.max(160, Math.min(440, isBelow ? below : above))}px`
+			picker.style.left = `${Math.max(gap, Math.min(button.left, window.innerWidth - width - gap))}px`
+			picker.style.top = isBelow ? `${button.bottom + gap}px` : 'auto'
+			picker.style.bottom = isBelow ? 'auto' : `${window.innerHeight - button.top + gap}px`
+		}
+
+		function visibleOptions() {
+			return [...list.children].filter((option) => !option.hidden)
+		}
+
+		function setActive(option) {
+			list.querySelector('.active')?.classList.remove('active')
+			option?.classList.add('active')
+			if (option) {
+				search.setAttribute('aria-activedescendant', option.id)
+				option.scrollIntoView({ block: 'nearest' })
+			} else {
+				search.removeAttribute('aria-activedescendant')
+			}
+		}
+
+		function openPicker(row) {
+			if (picker.matches(':popover-open')) {
+				picker.hidePopover()
+			}
+			pickerRow = row
+			const select = row.querySelector('select')
+			list.replaceChildren(...[...select.options].map((option, index) => {
+				const item = document.createElement('div')
+				item.id = `folderdesign-picker-${index}`
+				item.dataset.value = option.value
+				item.setAttribute('role', 'option')
+				item.setAttribute('aria-selected', String(option.selected))
+				item.append(...choiceContent(row, option))
+				return item
+			}))
+			search.value = ''
+			picker.querySelector('[role=status]').textContent = ''
+			row.querySelector('.folderdesign-choice').setAttribute('aria-expanded', 'true')
+			placePicker()
+			picker.showPopover()
+			search.focus()
+			const selected = list.querySelector('[aria-selected=true]')
+			setActive(selected)
+			selected?.scrollIntoView({ block: 'center' })
+		}
+
+		function choose(option) {
+			const select = pickerRow.querySelector('select')
+			const changed = select.value !== option.dataset.value
+			select.value = option.dataset.value
+			const button = pickerRow.querySelector('.folderdesign-choice')
+			picker.hidePopover()
+			button.focus()
+			if (changed) {
+				save()
+			}
+		}
+
+		picker.addEventListener('beforetoggle', (event) => {
+			if (event.newState === 'closed') {
+				pickerRow?.querySelector('.folderdesign-choice').setAttribute('aria-expanded', 'false')
+			}
+		})
+		// Searching is no change of the settings.
+		picker.addEventListener('change', (event) => event.stopPropagation())
+		search.addEventListener('input', () => {
+			const words = search.value.toLocaleLowerCase().split(/\s+/).filter(Boolean)
+			for (const option of list.children) {
+				const name = option.textContent.toLocaleLowerCase()
+				option.hidden = !words.every((word) => name.includes(word))
+			}
+			const [first] = visibleOptions()
+			setActive(first)
+			const empty = picker.querySelector('[role=status]')
+			empty.textContent = first ? '' : empty.dataset.empty
+		})
+		search.addEventListener('keydown', (event) => {
+			const options = visibleOptions()
+			const index = options.indexOf(list.querySelector('.active'))
+			const target = { ArrowDown: index + 1, ArrowUp: index - 1, PageDown: index + 8, PageUp: index - 8 }[event.key]
+			if (target !== undefined) {
+				event.preventDefault()
+				setActive(options[Math.max(0, Math.min(options.length - 1, target))])
+			} else if (event.key === 'Enter') {
+				event.preventDefault()
+				if (options[index]) {
+					choose(options[index])
+				}
+			} else if (event.key === 'Tab') {
+				event.preventDefault()
+				picker.hidePopover()
+				pickerRow.querySelector('.folderdesign-choice').focus()
+			}
+		})
+		// Keeps the focus in the search field.
+		list.addEventListener('mousedown', (event) => event.preventDefault())
+		list.addEventListener('click', (event) => {
+			const option = event.target.closest('[role=option]')
+			if (option) {
+				choose(option)
+			}
+		})
+		// Pressing the button of the open list already closes it, so the click must not open it again.
+		root.addEventListener('pointerdown', (event) => {
+			const button = event.target.closest('.folderdesign-choice')
+			rowAtPointerDown = button && picker.matches(':popover-open') && button.closest('.folderdesign-row') === pickerRow ? pickerRow : null
+		}, true)
+		const keepPlace = (event) => {
+			if (picker.matches(':popover-open') && !picker.contains(event.target)) {
+				placePicker()
+			}
+		}
+		window.addEventListener('resize', keepPlace)
+		document.addEventListener('scroll', keepPlace, true)
+
 		root.addEventListener('input', (event) => {
 			if (event.target.type === 'color') {
 				event.target.closest('[data-color]').dataset.color = event.target.value
@@ -197,6 +353,12 @@
 				holder.dataset.color = ''
 				holder.querySelector('input[type=color]').focus()
 				save()
+			} else if (button?.classList.contains('folderdesign-choice')) {
+				const row = button.closest('.folderdesign-row')
+				if (rowAtPointerDown !== row) {
+					openPicker(row)
+				}
+				rowAtPointerDown = null
 			} else if (button?.dataset.series) {
 				applyCard(button)
 				save()

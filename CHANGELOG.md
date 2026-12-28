@@ -3,7 +3,7 @@
 All notable changes to this app are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
 
-## 2.2.0 - 2026-12-28
+## 2.3.0 - 2026-12-28
 
 First release in the Nextcloud app store. The earlier versions listed below were not published there.
 
@@ -13,6 +13,11 @@ First release in the Nextcloud app store. The earlier versions listed below were
 - Folders of other apps, such as Talk, Notes, Photos, Deck or Calendar, show the icon of their app
 - Ready-made color styles and symbol series, 19 shapes and a "symbol only" mode
 - Adjustable icon size in the list view
+
+### Changed
+- The symbol lists in the administration settings show each symbol next to its name and can be searched.
+
+## 2.2.0 - 2026-12-28
 
 ### Added
 - Apps that FolderDesign does not know, for example ones written for your own Nextcloud, are recognized by name: a folder at the top level that is named like the app in the navigation shows the icon of the app.

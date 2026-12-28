@@ -105,8 +105,11 @@ $row = static function (string $kind, string $key, string $name, string $hint, a
 			<button type="button" class="folderdesign-clear" aria-label="<?php p($l->t('Reset color for %s', [$name])); ?>" title="<?php p($l->t('Reset color')); ?>">✕</button>
 		</span>
 		<span class="folderdesign-icon">
-			<label class="hidden-visually" for="<?php p($id); ?>-icon"><?php p($l->t('Symbol for %s', [$name])); ?></label>
-			<select id="<?php p($id); ?>-icon">
+			<label class="hidden-visually" id="<?php p($id); ?>-icon-label" for="<?php p($id); ?>-icon-button"><?php p($l->t('Symbol for %s', [$name])); ?></label>
+			<button type="button" class="folderdesign-choice" id="<?php p($id); ?>-icon-button" aria-haspopup="dialog" aria-expanded="false"
+				aria-labelledby="<?php p($id); ?>-icon-label <?php p($id); ?>-icon-button"></button>
+			<?php // Holds the value and the names for js/admin.js, which shows them with the symbols. ?>
+			<select id="<?php p($id); ?>-icon" hidden>
 				<option value=""><?php p($inheritIcon); ?></option>
 				<option value="none"<?php if ($style['icon'] === 'none') { ?> selected<?php } ?>><?php p($l->t('No symbol')); ?></option>
 				<?php foreach ($icons as $icon => $label) { ?>
@@ -200,6 +203,13 @@ $row = static function (string $kind, string $key, string $name, string $hint, a
 			} ?>
 		</ul>
 	<?php } ?>
+
+	<div id="folderdesign-picker" popover role="dialog" aria-label="<?php p($l->t('Symbol')); ?>">
+		<input type="search" role="combobox" autocomplete="off" aria-expanded="true" aria-autocomplete="list" aria-controls="folderdesign-picker-list"
+			aria-label="<?php p($l->t('Search symbol')); ?>" placeholder="<?php p($l->t('Search symbol')); ?>">
+		<div id="folderdesign-picker-list" role="listbox" aria-label="<?php p($l->t('Symbol')); ?>"></div>
+		<p role="status" data-empty="<?php p($l->t('No symbol found')); ?>"></p>
+	</div>
 
 	<p class="folderdesign-buttons">
 		<button type="button" id="folderdesign-reset"><?php p($l->t('Reset everything')); ?></button>
