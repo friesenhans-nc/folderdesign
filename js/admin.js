@@ -18,6 +18,7 @@
 		const size = root.querySelector('#folderdesign-size')
 		const subfolders = root.querySelector('#folderdesign-subfolders')
 		const appFolders = root.querySelector('#folderdesign-app-folders')
+		const adminOnly = root.querySelector('#folderdesign-admin-only')
 		const status = root.querySelector('#folderdesign-status')
 		const typeRow = (type) => rows.find((row) => row.dataset.kind === 'type' && row.dataset.key === type)
 
@@ -172,7 +173,7 @@
 		}
 
 		function collect() {
-			const config = { types: {}, groupFolders: {}, starColor: star.dataset.color, favoriteFirst: favoriteFirst.checked, iconSize: Number(size.value), folderShape: shapeList.dataset.shape, includeSubfolders: subfolders.checked, appFolders: appFolders.checked }
+			const config = { types: {}, groupFolders: {}, starColor: star.dataset.color, favoriteFirst: favoriteFirst.checked, iconSize: Number(size.value), folderShape: shapeList.dataset.shape, includeSubfolders: subfolders.checked, appFolders: appFolders.checked, adminOnly: adminOnly.checked }
 			for (const row of rows) {
 				const target = row.dataset.kind === 'group' ? config.groupFolders : config.types
 				target[row.dataset.key] = { color: row.dataset.color, icon: row.querySelector('select').value }
@@ -374,11 +375,82 @@
 				favoriteFirst.checked = true
 				subfolders.checked = true
 				appFolders.checked = true
+				adminOnly.checked = false
 				size.value = size.dataset.default
 				shapeList.dataset.shape = 'standard'
 				save()
 			}
 		})
+
+		// The folders that users have given a style of their own
+		const styled = root.querySelector('#folderdesign-styled')
+		const styledMore = root.querySelector('#folderdesign-styled-more')
+		const styledStatus = root.querySelector('#folderdesign-styled-status')
+
+		async function requestStyled(method, path) {
+			const response = await fetch(OC.generateUrl('/apps/folderdesign/styled-folders' + path), { method, headers: { requesttoken: OC.requestToken } })
+			if (!response.ok) {
+				throw new Error('HTTP ' + response.status)
+			}
+			return response.json()
+		}
+
+		function styledRow(folder) {
+			const row = document.createElement('li')
+			row.className = 'folderdesign-styled-row'
+			row.dataset.id = folder.id
+			const preview = document.createElement('span')
+			preview.className = 'folderdesign-preview'
+			preview.setAttribute('aria-hidden', 'true')
+			preview.append(folderSvg(folder.color || primary, folder.icon, shapes[shapeList.dataset.shape]))
+			const text = document.createElement('span')
+			text.className = 'folderdesign-name'
+			const name = document.createElement('strong')
+			name.textContent = folder.name
+			const details = document.createElement('small')
+			details.textContent = folder.details
+			text.append(name, details)
+			const reset = document.createElement('button')
+			reset.type = 'button'
+			reset.textContent = styled.dataset.reset
+			reset.setAttribute('aria-label', styled.dataset.resetLabel.replace('%s', () => folder.name))
+			reset.addEventListener('click', () => resetStyled(row, reset))
+			row.append(preview, text, reset)
+			return row
+		}
+
+		async function loadStyled() {
+			styledMore.disabled = true
+			try {
+				const { total, folders } = await requestStyled('GET', '?offset=' + styled.children.length)
+				styled.append(...folders.map(styledRow))
+				styledMore.hidden = folders.length === 0 || styled.children.length >= total
+				styledStatus.textContent = total === 0 ? styledStatus.dataset.empty : ''
+			} catch (error) {
+				console.error('folderdesign', error)
+				styledStatus.textContent = styledStatus.dataset.error
+			}
+			styledMore.disabled = false
+		}
+
+		async function resetStyled(row, button) {
+			button.disabled = true
+			try {
+				await requestStyled('DELETE', '/' + row.dataset.id)
+			} catch (error) {
+				console.error('folderdesign', error)
+				styledStatus.textContent = styledStatus.dataset.failed
+				button.disabled = false
+				return
+			}
+			const next = row.nextElementSibling ?? row.previousElementSibling
+			row.remove()
+			next?.querySelector('button').focus()
+			styledStatus.textContent = styled.children.length === 0 && styledMore.hidden ? styledStatus.dataset.empty : ''
+		}
+
+		styledMore.addEventListener('click', loadStyled)
+		loadStyled()
 
 		refresh()
 	}

@@ -13,6 +13,7 @@ use OCA\FolderDesign\Service\AppFolderService;
 use OCA\FolderDesign\Service\ConfigService;
 use OCA\FolderDesign\Service\FolderStyleService;
 use OCA\FolderDesign\Service\GroupFolderService;
+use OCA\FolderDesign\Service\PermissionService;
 use OCA\FolderDesign\Service\SymbolService;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\Event;
@@ -31,6 +32,7 @@ class LoadFilesScripts implements IEventListener {
 		private AppFolderService $appFolders,
 		private SymbolService $symbols,
 		private FolderStyleService $folderStyles,
+		private PermissionService $permissions,
 		private IInitialState $initialState,
 		private IUserSession $userSession,
 		private LoggerInterface $logger,
@@ -40,9 +42,11 @@ class LoadFilesScripts implements IEventListener {
 	public function handle(Event $event): void {
 		if ($event instanceof LoadAdditionalScriptsEvent) {
 			$user = $this->userSession->getUser();
-			$this->initialState->provideInitialState('symbols', $this->symbols->getNames());
-			Util::addInitScript(Application::APP_ID, 'icons');
-			Util::addInitScript(Application::APP_ID, 'sidebar');
+			if ($user !== null && $this->permissions->mayStyleFolders($user)) {
+				$this->initialState->provideInitialState('symbols', $this->symbols->getNames());
+				Util::addInitScript(Application::APP_ID, 'icons');
+				Util::addInitScript(Application::APP_ID, 'sidebar');
+			}
 			$this->load($user);
 		} elseif ($event instanceof BeforeTemplateRenderedEvent && $event->getScope() === null) {
 			// A public share page; the scope is set on its password page.

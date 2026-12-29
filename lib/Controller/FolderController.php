@@ -8,6 +8,7 @@ namespace OCA\FolderDesign\Controller;
 
 use OCA\FolderDesign\AppInfo\Application;
 use OCA\FolderDesign\Service\FolderStyleService;
+use OCA\FolderDesign\Service\PermissionService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -22,6 +23,7 @@ class FolderController extends Controller {
 	public function __construct(
 		IRequest $request,
 		private FolderStyleService $styles,
+		private PermissionService $permissions,
 		private IRootFolder $rootFolder,
 		private IUserSession $userSession,
 	) {
@@ -40,7 +42,7 @@ class FolderController extends Controller {
 		if ($folder === null) {
 			return new JSONResponse([], Http::STATUS_NOT_FOUND);
 		}
-		if (!$folder->isUpdateable()) {
+		if (!$this->isEditable($folder)) {
 			return new JSONResponse([], Http::STATUS_FORBIDDEN);
 		}
 		try {
@@ -70,11 +72,16 @@ class FolderController extends Controller {
 		return $found;
 	}
 
+	private function isEditable(Folder $folder): bool {
+		$user = $this->userSession->getUser();
+		return $user !== null && $folder->isUpdateable() && $this->permissions->mayStyleFolders($user);
+	}
+
 	private function describe(Folder $folder): JSONResponse {
 		$own = $this->styles->getAll()[$folder->getId()] ?? ['color' => '', 'icon' => '', 'subfolders' => true];
 		return new JSONResponse($own + [
 			'effective' => implode('/', $this->styles->getEffective($folder)),
-			'editable' => $folder->isUpdateable(),
+			'editable' => $this->isEditable($folder),
 		]);
 	}
 }

@@ -204,6 +204,23 @@ $row = static function (string $kind, string $key, string $name, string $hint, a
 		</ul>
 	<?php } ?>
 
+	<h3 id="folderdesign-styled-heading"><?php p($l->t('Folders with their own color or symbol')); ?></h3>
+	<p class="settings-hint"><?php p($l->t('Set by users in the details of a folder. "Reset" removes the color and the symbol for everyone, and the folder follows the settings above again. It takes effect at once.')); ?></p>
+	<div class="folderdesign-options">
+		<span>
+			<input type="checkbox" class="checkbox" id="folderdesign-admin-only"<?php if ($config['adminOnly']) { ?> checked<?php } ?>>
+			<label for="folderdesign-admin-only"><?php p($l->t('Only administrators may set the color and symbol of single folders')); ?></label>
+		</span>
+	</div>
+	<ul id="folderdesign-styled" class="folderdesign-list" aria-labelledby="folderdesign-styled-heading"
+		data-reset="<?php p($l->t('Reset')); ?>"
+		data-reset-label="<?php p($l->t('Reset color and symbol of %s', ['%s'])); ?>"></ul>
+	<button type="button" id="folderdesign-styled-more" hidden><?php p($l->t('Show more')); ?></button>
+	<p id="folderdesign-styled-status" class="settings-hint" role="status"
+		data-empty="<?php p($l->t('No folder has its own color or symbol.')); ?>"
+		data-error="<?php p($l->t('The list could not be loaded.')); ?>"
+		data-failed="<?php p($l->t('The folder could not be reset.')); ?>"></p>
+
 	<div id="folderdesign-picker" popover role="dialog" aria-label="<?php p($l->t('Symbol')); ?>">
 		<input type="search" role="combobox" autocomplete="off" aria-expanded="true" aria-autocomplete="list" aria-controls="folderdesign-picker-list"
 			aria-label="<?php p($l->t('Search symbol')); ?>" placeholder="<?php p($l->t('Search symbol')); ?>">

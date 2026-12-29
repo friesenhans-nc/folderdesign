@@ -3,6 +3,12 @@
 All notable changes to this app are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this app uses [Semantic Versioning](https://semver.org/).
 
+## 2.4.0 - 2026-12-29
+
+### Added
+- The administration settings list all folders that have a color or symbol of their own. Administrators can reset each of them, even without access to the folder. Names of folders that are not shared stay hidden.
+- Option that allows only administrators to set the color and symbol of single folders. It is off by default.
+
 ## 2.3.0 - 2026-12-28
 
 First release in the Nextcloud app store. The earlier versions listed below were not published there.

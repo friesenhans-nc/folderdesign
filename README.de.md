@@ -23,7 +23,7 @@ Die Größe der Datei- und Ordnersymbole in der Listenansicht ist zwischen 16 un
 
 1. Das Archiv in das App-Verzeichnis der Nextcloud entpacken, sodass `apps/folderdesign/appinfo/info.xml` existiert (oder `custom_apps/`, falls vorhanden):
 
-       unzip -o FolderDesign-2.3.0.zip -d /var/www/nextcloud/apps/
+       unzip -o FolderDesign-2.4.0.zip -d /var/www/nextcloud/apps/
        chown -R www-data:www-data /var/www/nextcloud/apps/folderdesign
 
 2. Die App in Nextcloud unter „Apps“ aktivieren, oder:
@@ -46,7 +46,7 @@ Bis Version 1.9 hatte die App die ID `foldercolor`. Beim Installieren übernimmt
 - Ordner von Apps erkennt FolderDesign am Speicherort, den die App in den Einstellungen des Benutzers hinterlegt hat, oder am üblichen Namen des Ordners. Andere Apps, auch selbst entwickelte, erkennt es, wenn ein Ordner auf der obersten Ebene so heißt wie die App in der Navigation. Die App muss aktiviert sein. Die Erkennung lässt sich abschalten.
 - Mit „Unterordner mit einbeziehen“ (Standard: an) übernehmen Unterordner auf allen Ebenen Farbe und Symbol des Favoriten, der Freigabe, des Gruppenordners oder des externen Speichers, in dem sie liegen. Hat ein Unterordner eine eigene Markierung, gilt diese. Ausgeschaltet wird nur der oberste Ordner gestaltet.
 - Ist ein Ordner dieser Art zugleich Favorit, gilt die Favoriten-Einstellung. Das lässt sich über das Kontrollkästchen abschalten; der Stern bleibt in jedem Fall sichtbar.
-- Symbol und Farbe eines einzelnen Ordners sehen alle, die Zugriff auf ihn haben. Ändern kann sie, wer den Ordner bearbeiten darf. Sie gehen allen anderen Einstellungen vor.
+- Symbol und Farbe eines einzelnen Ordners sehen alle, die Zugriff auf ihn haben. Ändern kann sie, wer den Ordner bearbeiten darf, oder auf Wunsch nur ein Administrator. Sie gehen allen anderen Einstellungen vor. In den Einstellungen stehen alle einzeln gestalteten Ordner in einer Liste und lassen sich dort zurücksetzen. Bei nicht geteilten Ordnern anderer Benutzer bleibt der Name verborgen.
 - Das Symbol wird je nach Helligkeit der Ordnerfarbe schwarz oder weiß dargestellt.
 - Die Farben erscheinen in der Dateiliste und der Kachelansicht im Browser, auch auf öffentlichen Freigabeseiten, aber nicht in den Desktop- und Mobil-Apps oder im Dateiauswahldialog. Auf einer Freigabeseite haben Ordner das Aussehen von „Freigaben“ oder, wenn der geteilte Ordner dort liegt, des Gruppenordners oder externen Speichers.
 

@@ -232,7 +232,20 @@
         "Used by other apps, for example Talk, Notes or Calendar": "Von anderen Apps genutzt, zum Beispiel Talk, Notizen oder Kalender",
         "As for other folders": "Wie andere Ordner",
         "Icon of the app": "Symbol der App",
-        "Recognize folders of apps and show the icon of the app on them": "Ordner von Apps erkennen und das Symbol der App darauf anzeigen"
+        "Recognize folders of apps and show the icon of the app on them": "Ordner von Apps erkennen und das Symbol der App darauf anzeigen",
+        "Folders with their own color or symbol": "Einzeln gestaltete Ordner",
+        "Set by users in the details of a folder. \"Reset\" removes the color and the symbol for everyone, and the folder follows the settings above again. It takes effect at once.": "Farbe und Symbol wurden in den Details des Ordners gewählt. „Zurücksetzen“ entfernt sie für alle, und der Ordner folgt wieder den Einstellungen oben. Das gilt sofort.",
+        "Only administrators may set the color and symbol of single folders": "Nur Administratoren dürfen Farbe und Symbol einzelner Ordner festlegen",
+        "Reset": "Zurücksetzen",
+        "Reset color and symbol of %s": "Farbe und Symbol von %s zurücksetzen",
+        "Show more": "Mehr anzeigen",
+        "No folder has its own color or symbol.": "Kein Ordner hat eine eigene Farbe oder ein eigenes Symbol.",
+        "The list could not be loaded.": "Die Liste konnte nicht geladen werden.",
+        "The folder could not be reset.": "Der Ordner konnte nicht zurückgesetzt werden.",
+        "Folder without a known location": "Ordner mit unbekanntem Speicherort",
+        "Folder that is not shared": "Nicht geteilter Ordner",
+        "Folder of %s": "Ordner von %s",
+        "Group folder": "Gruppenordner"
     },
     "pluralForm": "nplurals=2; plural=(n != 1);"
 }

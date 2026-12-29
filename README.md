@@ -10,7 +10,7 @@ Colors, symbols and shapes for the folders in the Nextcloud Files app. For Nextc
 
 - **Kinds of folders:** administrators choose a color and a symbol for personal folders, favorites, shares, group folders and external storage, and for every single group folder.
 - **Folders of apps:** folders in which apps such as Talk, Notes, Photos, Deck or Calendar store files automatically show the icon of that app. Other apps, including your own, are recognized when a folder at the top level has the name of the app. This can be switched off.
-- **Single folders:** users choose a color and a symbol under "Symbol and color" in the menu of a folder, on request with its subfolders. Everyone with access to the folder sees them.
+- **Single folders:** users choose a color and a symbol under "Symbol and color" in the menu of a folder, on request with its subfolders. Everyone with access to the folder sees them. Administrators see all of these folders in the settings, can reset them there, and can reserve the choice for administrators.
 - **Shapes:** nine folder shapes, ten other shapes, or just the symbol.
 - **Size:** icons from 16 to 40 pixels in the list view.
 

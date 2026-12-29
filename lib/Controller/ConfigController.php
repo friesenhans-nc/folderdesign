@@ -26,7 +26,7 @@ class ConfigController extends Controller {
 	}
 
 	#[AuthorizedAdminSetting(settings: Admin::class)]
-	public function update(array $types = [], array $groupFolders = [], string $starColor = '', bool $favoriteFirst = true, int $iconSize = ConfigService::ICON_SIZE_DEFAULT, bool $includeSubfolders = true, string $folderShape = 'standard', bool $appFolders = true): JSONResponse {
+	public function update(array $types = [], array $groupFolders = [], string $starColor = '', bool $favoriteFirst = true, int $iconSize = ConfigService::ICON_SIZE_DEFAULT, bool $includeSubfolders = true, string $folderShape = 'standard', bool $appFolders = true, bool $adminOnly = false): JSONResponse {
 		if (!$this->groupFolderService->isAvailable()) {
 			// The form cannot list them, so keep what is stored until the app is back.
 			$groupFolders = $this->config->get()['groupFolders'];
@@ -41,6 +41,7 @@ class ConfigController extends Controller {
 				'folderShape' => $folderShape,
 				'includeSubfolders' => $includeSubfolders,
 				'appFolders' => $appFolders,
+				'adminOnly' => $adminOnly,
 			]);
 		} catch (\InvalidArgumentException $e) {
 			return new JSONResponse(['message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);

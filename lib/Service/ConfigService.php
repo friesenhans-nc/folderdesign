@@ -64,6 +64,7 @@ class ConfigService {
 			'includeSubfolders' => (bool)($config['includeSubfolders'] ?? true),
 			'favoriteFirst' => (bool)($config['favoriteFirst'] ?? true),
 			'appFolders' => (bool)($config['appFolders'] ?? true),
+			'adminOnly' => (bool)($config['adminOnly'] ?? false),
 		];
 	}
 
